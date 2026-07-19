@@ -1,0 +1,29 @@
+// Runs once by the official mongo image on first container start (empty data
+// directory only). Seeds the "bank_account" collection so a fresh local/docker
+// environment has realistic data without waiting on the app's CommandLineRunner.
+db = db.getSiblingDB("bank-account");
+
+db.bank_account.insertMany([
+  { accountNumber: "DE89370400440532013000", ownerName: "Anna Müller", balance: NumberDecimal("15234.50"), currency: "EUR", accountType: "CHECKING", status: "ACTIVE", createdAt: ISODate("2025-12-22T09:12:00Z"), updatedAt: ISODate("2025-12-22T09:12:00Z"), version: NumberLong(0) },
+  { accountNumber: "FR7630006000011234567890189", ownerName: "Julien Bernard", balance: NumberDecimal("45210.00"), currency: "EUR", accountType: "SAVINGS", status: "ACTIVE", createdAt: ISODate("2025-09-03T14:45:00Z"), updatedAt: ISODate("2025-09-03T14:45:00Z"), version: NumberLong(0) },
+  { accountNumber: "ES9121000418450200051332", ownerName: "Carmen Ruiz", balance: NumberDecimal("320.75"), currency: "EUR", accountType: "CHECKING", status: "SUSPENDED", createdAt: ISODate("2025-11-15T08:30:00Z"), updatedAt: ISODate("2026-01-10T11:00:00Z"), version: NumberLong(0) },
+  { accountNumber: "GB29NWBK60161331926819", ownerName: "Oliver Smith", balance: NumberDecimal("8760.20"), currency: "GBP", accountType: "CHECKING", status: "ACTIVE", createdAt: ISODate("2026-01-05T10:00:00Z"), updatedAt: ISODate("2026-01-05T10:00:00Z"), version: NumberLong(0) },
+  { accountNumber: "GB94BARC20201530093459", ownerName: "Emily Clarke", balance: NumberDecimal("152300.00"), currency: "GBP", accountType: "SAVINGS", status: "ACTIVE", createdAt: ISODate("2025-06-18T16:20:00Z"), updatedAt: ISODate("2025-06-18T16:20:00Z"), version: NumberLong(0) },
+  { accountNumber: "GB33BUKB20201555555555", ownerName: "Harry Jones", balance: NumberDecimal("0.00"), currency: "GBP", accountType: "CHECKING", status: "CLOSED", createdAt: ISODate("2024-08-02T09:00:00Z"), updatedAt: ISODate("2025-05-20T13:40:00Z"), version: NumberLong(0) },
+  { accountNumber: "1023456789", ownerName: "John Carter", balance: NumberDecimal("4250.10"), currency: "USD", accountType: "CHECKING", status: "ACTIVE", createdAt: ISODate("2025-10-11T12:15:00Z"), updatedAt: ISODate("2025-10-11T12:15:00Z"), version: NumberLong(0) },
+  { accountNumber: "4056789123", ownerName: "Sarah Johnson", balance: NumberDecimal("98450.35"), currency: "USD", accountType: "SAVINGS", status: "ACTIVE", createdAt: ISODate("2025-04-27T07:50:00Z"), updatedAt: ISODate("2025-04-27T07:50:00Z"), version: NumberLong(0) },
+  { accountNumber: "3092837465", ownerName: "Michael Brown", balance: NumberDecimal("120.00"), currency: "USD", accountType: "CHECKING", status: "SUSPENDED", createdAt: ISODate("2025-07-09T18:05:00Z"), updatedAt: ISODate("2025-12-01T09:25:00Z"), version: NumberLong(0) },
+  { accountNumber: "5081726354", ownerName: "Linda Davis", balance: NumberDecimal("0.00"), currency: "USD", accountType: "SAVINGS", status: "CLOSED", createdAt: ISODate("2024-11-30T15:10:00Z"), updatedAt: ISODate("2025-09-14T10:05:00Z"), version: NumberLong(0) },
+  { accountNumber: "DE12500105170648489890", ownerName: "Klaus Weber", balance: NumberDecimal("6789.00"), currency: "EUR", accountType: "SAVINGS", status: "SUSPENDED", createdAt: ISODate("2025-08-21T11:35:00Z"), updatedAt: ISODate("2026-02-02T09:00:00Z"), version: NumberLong(0) },
+  { accountNumber: "FR1420041010050500013M02606", ownerName: "Sophie Martin", balance: NumberDecimal("0.00"), currency: "EUR", accountType: "CHECKING", status: "CLOSED", createdAt: ISODate("2024-05-14T09:45:00Z"), updatedAt: ISODate("2025-03-11T16:30:00Z"), version: NumberLong(0) },
+  { accountNumber: "GB15MIDL40051512345678", ownerName: "Amelia Turner", balance: NumberDecimal("0.00"), currency: "GBP", accountType: "SAVINGS", status: "CLOSED", createdAt: ISODate("2024-09-27T13:20:00Z"), updatedAt: ISODate("2025-06-30T08:15:00Z"), version: NumberLong(0) },
+  { accountNumber: "6081234567", ownerName: "Robert Wilson", balance: NumberDecimal("2300.00"), currency: "USD", accountType: "CHECKING", status: "ACTIVE", createdAt: ISODate("2026-02-10T08:40:00Z"), updatedAt: ISODate("2026-02-10T08:40:00Z"), version: NumberLong(0) },
+  { accountNumber: "IT60X0542811101000000123456", ownerName: "Marco Rossi", balance: NumberDecimal("7600.40"), currency: "EUR", accountType: "CHECKING", status: "ACTIVE", createdAt: ISODate("2025-05-06T17:00:00Z"), updatedAt: ISODate("2025-05-06T17:00:00Z"), version: NumberLong(0) },
+  { accountNumber: "IT28W8000000292100645211151", ownerName: "Giulia Bianchi", balance: NumberDecimal("54200.00"), currency: "EUR", accountType: "SAVINGS", status: "ACTIVE", createdAt: ISODate("2025-02-19T10:10:00Z"), updatedAt: ISODate("2025-02-19T10:10:00Z"), version: NumberLong(0) },
+  { accountNumber: "NL91ABNA0417164300", ownerName: "Sanne de Vries", balance: NumberDecimal("890.15"), currency: "EUR", accountType: "CHECKING", status: "SUSPENDED", createdAt: ISODate("2025-10-30T12:50:00Z"), updatedAt: ISODate("2026-01-22T14:05:00Z"), version: NumberLong(0) },
+  { accountNumber: "GB08HLFX11016111111111", ownerName: "Jack Taylor", balance: NumberDecimal("3120.60"), currency: "GBP", accountType: "CHECKING", status: "ACTIVE", createdAt: ISODate("2025-12-01T09:30:00Z"), updatedAt: ISODate("2025-12-01T09:30:00Z"), version: NumberLong(0) },
+  { accountNumber: "7092345678", ownerName: "Patricia Moore", balance: NumberDecimal("21000.00"), currency: "USD", accountType: "SAVINGS", status: "ACTIVE", createdAt: ISODate("2025-03-25T15:55:00Z"), updatedAt: ISODate("2025-03-25T15:55:00Z"), version: NumberLong(0) },
+  { accountNumber: "NL02RABO0123456789", ownerName: "Bram Jansen", balance: NumberDecimal("12045.90"), currency: "EUR", accountType: "SAVINGS", status: "ACTIVE", createdAt: ISODate("2025-11-08T09:15:00Z"), updatedAt: ISODate("2025-11-08T09:15:00Z"), version: NumberLong(0) }
+]);
+
+print("Seeded " + db.bank_account.countDocuments() + " bank accounts");
