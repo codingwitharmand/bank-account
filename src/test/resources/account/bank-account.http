@@ -1,0 +1,130 @@
+### Bank Account API — manual test requests (IntelliJ HTTP Client)
+### Run requests top to bottom; {{accountId}} is captured from the create response
+### and reused by the following requests.
+
+@baseUrl = http://localhost:8080
+@contentType = application/json
+
+### 1. Create a bank account
+POST {{baseUrl}}/api/v1/accounts
+Content-Type: {{contentType}}
+
+{
+  "accountNumber": "FR1420041010050500013M02608",
+  "ownerName": "Ada Lovelace",
+  "balance": 1000.00,
+  "currency": "EUR",
+  "accountType": "CHECKING"
+}
+
+> {%
+    client.global.set("accountId", response.body.id);
+    client.test("Account created", function() {
+        client.assert(response.status === 201, "Expected 201, got " + response.status);
+    });
+%}
+
+### 2. Create a bank account — duplicate account number (expect 409)
+POST {{baseUrl}}/api/v1/accounts
+Content-Type: {{contentType}}
+
+{
+  "accountNumber": "FR1420041010050500013M02606",
+  "ownerName": "Ada Lovelace",
+  "balance": 1000.00,
+  "currency": "EUR",
+  "accountType": "CHECKING"
+}
+
+### 3. Create a bank account — validation error (expect 400)
+POST {{baseUrl}}/api/v1/accounts
+Content-Type: {{contentType}}
+
+{
+  "accountNumber": "short",
+  "ownerName": "",
+  "balance": -5,
+  "currency": "EUR",
+  "accountType": "CHECKING"
+}
+
+### 4. Get account by id
+GET {{baseUrl}}/api/v1/accounts/{{accountId}}
+
+### 5. Get account by id — not found (expect 404)
+GET {{baseUrl}}/api/v1/accounts/000000000000000000000000
+
+### 6. List accounts — default pagination
+GET {{baseUrl}}/api/v1/accounts
+
+### 7. List accounts — paginated
+GET {{baseUrl}}/api/v1/accounts?page=0&size=5
+
+### 8. List accounts — filter by status
+GET {{baseUrl}}/api/v1/accounts?status=ACTIVE
+
+### 9. List accounts — filter by account type
+GET {{baseUrl}}/api/v1/accounts?accountType=SAVINGS
+
+### 10. List accounts — filter by status and account type
+GET {{baseUrl}}/api/v1/accounts?status=ACTIVE&accountType=CHECKING
+
+### 11. Fully update account
+PUT {{baseUrl}}/api/v1/accounts/{{accountId}}
+Content-Type: {{contentType}}
+
+{
+  "ownerName": "Ada Lovelace-Byron",
+  "balance": 2500.50,
+  "status": "ACTIVE"
+}
+
+### 12. Fully update account — not found (expect 404)
+PUT {{baseUrl}}/api/v1/accounts/000000000000000000000000
+Content-Type: {{contentType}}
+
+{
+  "ownerName": "Ghost",
+  "balance": 0,
+  "status": "ACTIVE"
+}
+
+### 13. Fully update account — validation error (expect 400)
+PUT {{baseUrl}}/api/v1/accounts/{{accountId}}
+Content-Type: {{contentType}}
+
+{
+  "ownerName": "",
+  "balance": -1,
+  "status": "ACTIVE"
+}
+
+### 14. Partially update account status
+PATCH {{baseUrl}}/api/v1/accounts/{{accountId}}
+Content-Type: {{contentType}}
+
+{
+  "status": "SUSPENDED"
+}
+
+### 15. Partially update account status — not found (expect 404)
+PATCH {{baseUrl}}/api/v1/accounts/000000000000000000000000
+Content-Type: {{contentType}}
+
+{
+  "status": "SUSPENDED"
+}
+
+### 16. Partially update account status — validation error (expect 400)
+PATCH {{baseUrl}}/api/v1/accounts/{{accountId}}
+Content-Type: {{contentType}}
+
+{
+  "status": null
+}
+
+### 17. Soft delete (close) account
+DELETE {{baseUrl}}/api/v1/accounts/{{accountId}}
+
+### 18. Soft delete account — not found (expect 404)
+DELETE {{baseUrl}}/api/v1/accounts/000000000000000000000000
